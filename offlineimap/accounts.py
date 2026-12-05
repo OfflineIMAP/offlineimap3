@@ -377,10 +377,9 @@ class SyncableAccount(Account):
             try:
                 remoterepos.getfolders()
             except OfflineImapError as e:
-                msg = f"Error while getting folders for repository "
-                msg += f"'{remoterepos.name}' of account '{self}': {e} - "
-                msg += "skipping account."
-                self.ui.warn(msg)
+                self.ui.error(e, exc_info()[2],
+                              msg=f"Skipping account '{self}' while listing folders "
+                                  f"for repository '{remoterepos.name}'")
                 return  # Continue with next account.
 
             localrepos.getfolders()
