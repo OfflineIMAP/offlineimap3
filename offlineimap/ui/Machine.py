@@ -163,6 +163,8 @@ class MachineUI(UIBase):
         self.terminate(100)
 
     def terminate(self, exitstatus=0, errortitle='', errormsg=''):
+        if exitstatus == 0 and not self.exc_queue.empty():
+            exitstatus = 1
         self._printData(self.logger.info, 'terminate', "%d\n%s\n%s" % (exitstatus, errortitle, errormsg))
         sys.exit(exitstatus)
 
